@@ -1,0 +1,42 @@
+{
+  "common": {
+    "brand": "TerraCasa Admin",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "logout": "Abmelden"
+  },
+  "login": {
+    "title": "Admin-Bereich",
+    "subtitle": "Melden Sie sich an, um Partner und Anzeigen zu verwalten",
+    "formTitle": "Anmelden",
+    "formSubtitle": "Verwenden Sie Ihre Admin-Zugangsdaten",
+    "signIn": "Anmelden",
+    "signingIn": "Anmeldung…",
+    "loginFailed": "Anmeldung fehlgeschlagen"
+  },
+  "dashboard": {
+    "title": "Partner",
+    "subtitle": "Partner-Anmeldungen anzeigen und verwalten. Partner verifizieren oder sperren/entsperren.",
+    "loading": "Partner werden geladen…",
+    "noPartners": "Keine Partner gefunden.",
+    "loadError": "Partner konnten nicht geladen werden",
+    "verifyFailed": "Verifizierung fehlgeschlagen",
+    "updateFailed": "Aktualisierung fehlgeschlagen",
+    "partner": "Partner",
+    "companyRole": "Unternehmen / Rolle",
+    "location": "Standort",
+    "signedUp": "Registriert am",
+    "status": "Status",
+    "actions": "Aktionen",
+    "verified": "Verifiziert",
+    "unverified": "Nicht verifiziert",
+    "blocked": "Gesperrt",
+    "verify": "Verifizieren",
+    "block": "Sperren",
+    "unblock": "Entsperren"
+  },
+  "language": {
+    "en": "English",
+    "de": "Deutsch"
+  }
+}

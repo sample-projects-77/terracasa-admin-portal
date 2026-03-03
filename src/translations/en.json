@@ -1,0 +1,42 @@
+{
+  "common": {
+    "brand": "TerraCasa Admin",
+    "email": "Email",
+    "password": "Password",
+    "logout": "Log out"
+  },
+  "login": {
+    "title": "Admin Portal",
+    "subtitle": "Sign in to manage partners and listings",
+    "formTitle": "Sign in",
+    "formSubtitle": "Use your admin credentials",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "loginFailed": "Login failed"
+  },
+  "dashboard": {
+    "title": "Partners",
+    "subtitle": "View and manage partner signups. Verify partners or block/unblock access.",
+    "loading": "Loading partners…",
+    "noPartners": "No partners found.",
+    "loadError": "Failed to load partners",
+    "verifyFailed": "Failed to verify",
+    "updateFailed": "Failed to update",
+    "partner": "Partner",
+    "companyRole": "Company / Role",
+    "location": "Location",
+    "signedUp": "Signed up",
+    "status": "Status",
+    "actions": "Actions",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "blocked": "Blocked",
+    "verify": "Verify",
+    "block": "Block",
+    "unblock": "Unblock"
+  },
+  "language": {
+    "en": "English",
+    "de": "Deutsch"
+  }
+}

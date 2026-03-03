@@ -1,0 +1,4 @@
+/* App-level styles; component-specific in pages */
+#root {
+  min-height: 100vh;
+}

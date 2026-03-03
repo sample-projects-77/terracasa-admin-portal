@@ -1,0 +1,184 @@
+.dashboard {
+  min-height: 100vh;
+  background: var(--color-bg-alt);
+}
+
+.dashboard-header {
+  background: white;
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dashboard-brand {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 0;
+}
+
+.dashboard-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dashboard-user-email {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.btn-sm {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.dashboard-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.dashboard-hero {
+  margin-bottom: 24px;
+}
+
+.dashboard-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin: 0 0 8px 0;
+}
+
+.dashboard-subtitle {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.dashboard-error {
+  padding: 14px 18px;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.dashboard-loading {
+  padding: 48px;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.partners-table-wrap {
+  overflow-x: auto;
+}
+
+.partners-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.partners-table th,
+.partners-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.partners-table th {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.partners-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.partners-row-blocked {
+  background: #fef2f2;
+}
+
+.partners-table .partners-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: 48px;
+}
+
+.partners-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.partners-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-border);
+}
+
+.partners-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.partners-role {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.partners-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.partners-badge-verified {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.partners-badge-unverified {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.partners-badge-blocked {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.partners-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
