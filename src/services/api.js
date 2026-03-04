@@ -1,11 +1,20 @@
 import axios from 'axios';
 
 const baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5002';
+const ADMIN_TOKEN_KEY = 'terracasa_admin_token';
 
 const api = axios.create({
   baseURL: `${baseURL}/api`,
   headers: { 'Content-Type': 'application/json' },
 });
+
+// Restore token from localStorage on load so requests after refresh have the header
+try {
+  const stored = typeof localStorage !== 'undefined' && localStorage.getItem(ADMIN_TOKEN_KEY);
+  if (stored) {
+    api.defaults.headers.common['Authorization'] = `Bearer ${stored}`;
+  }
+} catch (_) {}
 
 export function setAuthToken(token) {
   if (token) {
