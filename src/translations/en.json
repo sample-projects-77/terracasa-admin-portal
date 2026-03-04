@@ -33,7 +33,10 @@
     "blocked": "Blocked",
     "verify": "Verify",
     "block": "Block",
-    "unblock": "Unblock"
+    "unblock": "Unblock",
+    "verificationDocs": "Verification docs",
+    "doc": "Doc",
+    "noVerificationDocs": "No verification documents uploaded."
   },
   "language": {
     "en": "English",

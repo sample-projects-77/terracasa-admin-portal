@@ -33,7 +33,10 @@
     "blocked": "Gesperrt",
     "verify": "Verifizieren",
     "block": "Sperren",
-    "unblock": "Entsperren"
+    "unblock": "Entsperren",
+    "verificationDocs": "Verifizierungsunterlagen",
+    "doc": "Dok.",
+    "noVerificationDocs": "Keine Verifizierungsunterlagen hochgeladen."
   },
   "language": {
     "en": "English",

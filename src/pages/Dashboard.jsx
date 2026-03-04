@@ -12,6 +12,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionLoading, setActionLoading] = useState(null);
+  const [verificationDocsPartner, setVerificationDocsPartner] = useState(null);
 
   const loadPartners = async () => {
     setLoading(true);
@@ -168,6 +169,17 @@ export default function Dashboard() {
                         </td>
                         <td>
                           <div className="partners-actions">
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              onClick={() => setVerificationDocsPartner(p)}
+                              title={t('dashboard.verificationDocs')}
+                            >
+                              {t('dashboard.verificationDocs')}
+                              {(p.verificationDocUrls && p.verificationDocUrls.length > 0)
+                                ? ` (${p.verificationDocUrls.length})`
+                                : ''}
+                            </button>
                             {!p.isVerified && (
                               <button
                                 type="button"
@@ -197,6 +209,51 @@ export default function Dashboard() {
                   )}
                 </tbody>
               </table>
+            </div>
+          </div>
+        )}
+
+        {verificationDocsPartner && (
+          <div
+            className="verification-docs-overlay"
+            onClick={() => setVerificationDocsPartner(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('dashboard.verificationDocs')}
+          >
+            <div
+              className="verification-docs-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="verification-docs-modal-header">
+                <h3>
+                  {t('dashboard.verificationDocs')} – {verificationDocsPartner.displayName || verificationDocsPartner.email}
+                </h3>
+                <button
+                  type="button"
+                  className="verification-docs-close"
+                  onClick={() => setVerificationDocsPartner(null)}
+                  aria-label="Close"
+                >
+                  ×
+                </button>
+              </div>
+              <div className="verification-docs-modal-body">
+                {verificationDocsPartner.verificationDocUrls && verificationDocsPartner.verificationDocUrls.length > 0 ? (
+                  <div className="verification-docs-grid">
+                    {verificationDocsPartner.verificationDocUrls.map((url, i) => (
+                      <div key={i} className="verification-docs-item">
+                        <a href={url} target="_blank" rel="noopener noreferrer" className="verification-docs-link">
+                          <img src={url} alt={`Document ${i + 1}`} className="verification-docs-img" />
+                        </a>
+                        <span className="verification-docs-label">{t('dashboard.doc')} {i + 1}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="verification-docs-empty">{t('dashboard.noVerificationDocs')}</p>
+                )}
+              </div>
             </div>
           </div>
         )}
