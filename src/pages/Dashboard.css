@@ -32,6 +32,14 @@
   gap: 16px;
 }
 
+.dashboard-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-border);
+}
+
 .dashboard-user-email {
   font-size: 14px;
   color: var(--color-text-muted);

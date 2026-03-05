@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from '../context/TranslationContext';
 import { adminLogin } from '../services/api';
@@ -82,6 +82,9 @@ export default function Login() {
               <button type="submit" className="btn btn-primary login-btn" disabled={loading}>
                 {loading ? t('login.signingIn') : t('login.signIn')}
               </button>
+              <p className="login-forgot">
+                <Link to="/forgot-password">{t('login.forgotPassword')}</Link>
+              </p>
             </form>
           </div>
         </div>

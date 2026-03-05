@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from '../context/TranslationContext';
 import { getPartners, verifyPartner, blockPartner } from '../services/api';
@@ -80,7 +81,13 @@ export default function Dashboard() {
           <h1 className="dashboard-brand">{t('common.brand')}</h1>
           <div className="dashboard-user">
             <LanguageSelector />
+            {user?.avatarUrl && (
+              <img src={user.avatarUrl} alt="" className="dashboard-user-avatar" />
+            )}
             <span className="dashboard-user-email">{user?.email}</span>
+            <Link to="/profile" className="btn btn-outline btn-sm">
+              {t('profile.editProfile')}
+            </Link>
             <button type="button" className="btn btn-outline btn-sm" onClick={logout}>
               {t('common.logout')}
             </button>

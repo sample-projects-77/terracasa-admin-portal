@@ -31,12 +31,22 @@ export function AuthProvider({ children }) {
     localStorage.removeItem(USER_KEY);
   }, []);
 
+  const updateUser = useCallback((updates) => {
+    setUser((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, ...updates };
+      localStorage.setItem(USER_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   const value = {
     user,
     token,
     isAuthenticated: !!token,
     login,
     logout,
+    updateUser,
     loading,
     setLoading,
   };
