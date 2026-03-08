@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from '../context/TranslationContext';
 import { getMe, updateProfile, uploadProfileAvatar, changePassword } from '../services/api';
+import './Dashboard.css';
 import './Profile.css';
 
 export default function Profile() {
@@ -26,6 +27,7 @@ export default function Profile() {
   const [passwordSuccess, setPasswordSuccess] = useState('');
   const [savingProfile, setSavingProfile] = useState(false);
   const [changingPassword, setChangingPassword] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -114,15 +116,23 @@ export default function Profile() {
 
   return (
     <div className="profile-page">
-      <header className="dashboard-header">
+      <header className={`dashboard-header ${menuOpen ? 'menu-open' : ''}`}>
         <div className="dashboard-header-inner">
           <Link to="/" className="dashboard-brand">{t('common.brand')}</Link>
+          <button
+            type="button"
+            className="dashboard-menu-toggle"
+            aria-label={menuOpen ? t('common.closeMenu') || 'Close menu' : t('common.openMenu') || 'Open menu'}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span className="dashboard-menu-toggle-icon" aria-hidden="true" />
+          </button>
           <div className="dashboard-user">
-            <Link to="/profile" className="profile-header-link profile-header-link-active">
+            <Link to="/profile" className="profile-header-link profile-header-link-active" onClick={() => setMenuOpen(false)}>
               {t('profile.title')}
             </Link>
-            <Link to="/" className="btn btn-outline btn-sm">{t('profile.backToDashboard')}</Link>
-            <button type="button" className="btn btn-outline btn-sm" onClick={handleLogout}>
+            <Link to="/" className="btn btn-outline btn-sm" onClick={() => setMenuOpen(false)}>{t('profile.backToDashboard')}</Link>
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => { setMenuOpen(false); handleLogout(); }}>
               {t('common.logout')}
             </button>
           </div>

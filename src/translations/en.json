@@ -3,7 +3,9 @@
     "brand": "TerraCasa Admin",
     "email": "Email",
     "password": "Password",
-    "logout": "Log out"
+    "logout": "Log out",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "login": {
     "title": "Admin Portal",

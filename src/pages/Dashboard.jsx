@@ -14,6 +14,7 @@ export default function Dashboard() {
   const [error, setError] = useState('');
   const [actionLoading, setActionLoading] = useState(null);
   const [verificationDocsPartner, setVerificationDocsPartner] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const loadPartners = async () => {
     setLoading(true);
@@ -76,19 +77,27 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard">
-      <header className="dashboard-header">
+      <header className={`dashboard-header ${menuOpen ? 'menu-open' : ''}`}>
         <div className="dashboard-header-inner">
           <h1 className="dashboard-brand">{t('common.brand')}</h1>
+          <span className="dashboard-header-email">{user?.email}</span>
+          <button
+            type="button"
+            className="dashboard-menu-toggle"
+            aria-label={menuOpen ? t('common.closeMenu') || 'Close menu' : t('common.openMenu') || 'Open menu'}
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span className="dashboard-menu-toggle-icon" aria-hidden="true" />
+          </button>
           <div className="dashboard-user">
             <LanguageSelector />
             {user?.avatarUrl && (
               <img src={user.avatarUrl} alt="" className="dashboard-user-avatar" />
             )}
-            <span className="dashboard-user-email">{user?.email}</span>
-            <Link to="/profile" className="btn btn-outline btn-sm">
+            <Link to="/profile" className="btn btn-outline btn-sm" onClick={() => setMenuOpen(false)}>
               {t('profile.editProfile')}
             </Link>
-            <button type="button" className="btn btn-outline btn-sm" onClick={logout}>
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => { setMenuOpen(false); logout(); }}>
               {t('common.logout')}
             </button>
           </div>

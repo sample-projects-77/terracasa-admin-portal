@@ -3,7 +3,9 @@
     "brand": "TerraCasa Admin",
     "email": "E-Mail",
     "password": "Passwort",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
   },
   "login": {
     "title": "Admin-Bereich",
